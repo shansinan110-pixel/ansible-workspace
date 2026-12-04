@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBER | Restaurant Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(15,15,15,0.85);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #ff7138;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff7138;
+}
+
+.cart {
+    background: #ff7138;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    border: none;
+    color: white;
+    font-weight: 600;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.25)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: slideUp 1s ease;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ff7138;
+}
+
+.hero p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #ff7138;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #ff713866;
+}
+
+/* MENU SECTION */
+
+.menu-section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+}
+
+.section-title span {
+    color: #ff7138;
+}
+
+.section-title p {
+    color: #999;
+    margin-top: 10px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    padding: 14px 20px;
+    border-radius: 30px;
+    border: 1px solid #333;
+    background: #1c1c1c;
+    color: white;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: #ff7138;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.filter-btn {
+    background: #222;
+    color: white;
+    border: 1px solid #333;
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #ff7138;
+    border-color: #ff7138;
+}
+
+/* FOOD CARDS */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+}
+
+.food-card {
+    background: #1b1b1b;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s;
+    border: 1px solid #292929;
+    animation: fadeIn .8s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-12px);
+    border-color: #ff7138;
+    box-shadow: 0 15px 35px #ff713822;
+}
+
+.food-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.food-card:hover img {
+    transform: scale(1.08);
+}
+
+.food-info {
+    padding: 22px;
+}
+
+.food-info h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.food-info p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.price {
+    color: #ff7138;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.add-btn {
+    background: #ff7138;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-btn:hover {
+    background: white;
+    color: #ff7138;
+}
+
+/* CART */
+
+.cart-panel {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    max-width: 90%;
+    height: 100vh;
+    background: #1a1a1a;
+    z-index: 200;
+    padding: 30px;
+    transition: .4s;
+    box-shadow: -10px 0 30px #0008;
+    overflow-y: auto;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.close {
+    float: right;
+    font-size: 25px;
+    cursor: pointer;
+    color: #ff7138;
+}
+
+.cart-panel h2 {
+    margin-bottom: 30px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+}
+
+.cart-total {
+    margin-top: 25px;
+    font-size: 20px;
+    color: #ff7138;
+    font-weight: bold;
+}
+
+.empty {
+    color: #999;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #181818;
+    color: #999;
+    margin-top: 50px;
+}
+
+footer span {
+    color: #ff7138;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    .hero {
+        padding: 70px 7%;
+        min-height: 450px;
+    }
+
+    .menu-section {
+        padding: 60px 5%;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">EMBER.</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <button class="cart" onclick="toggleCart()">
+        🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Good Food.<br><span>Great Moments.</span></h1>
+
+        <p>
+            Experience delicious flavours, freshly prepared meals
+            and unforgettable dining moments.
+        </p>
+
+        <a href="#menu">
+            <button class="btn">Explore Our Menu →</button>
+        </a>
+    </div>
+</section>
+
+<section class="menu-section" id="menu">
+
+    <div class="section-title">
+        <h2>Explore Our <span>Menu</span></h2>
+        <p>Fresh ingredients. Amazing flavours. Made with love.</p>
+    </div>
+
+    <input
+        type="text"
+        class="search-box"
+        id="search"
+        placeholder="🔍 Search your favourite food..."
+    >
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterFood('All',this)">All</button>
+        <button class="filter-btn" onclick="filterFood('Pizza',this)">Pizza</button>
+        <button class="filter-btn" onclick="filterFood('Burger',this)">Burger</button>
+        <button class="filter-btn" onclick="filterFood('Drinks',this)">Drinks</button>
+        <button class="filter-btn" onclick="filterFood('Dessert',this)">Desserts</button>
+    </div>
+
+    <div class="food-grid" id="food-grid"></div>
+
+</section>
+
+<div class="cart-panel" id="cart-panel">
+    <span class="close" onclick="toggleCart()">✕</span>
+
+    <h2>Your Cart 🛒</h2>
+
+    <div id="cart-items">
+        <p class="empty">Your cart is empty.</p>
+    </div>
+
+    <div class="cart-total">
+        Total: ₹<span id="total">0</span>
+    </div>
+</div>
+
+<footer id="contact">
+    <h2>EMBER<span>.</span></h2>
+    <p>Where every bite tells a story.</p>
+    <br>
+    <p>© 2026 EMBER Restaurant. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const foods = [
+    {
+        name: "Italian Pizza",
+        category: "Pizza",
+        price: 299,
+        rating: "⭐ 4.9",
+        image: "https://images.unsplash.com/photo- pizza"
+    },
+    {
+        name: "Cheese Burger",
+        category: "Burger",
+        price: 199,
+        rating: "⭐ 4.8",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+    },
+    {
+        name: "Cold Coffee",
+        category: "Drinks",
+        price: 129,
+        rating: "⭐ 4.7",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600"
+    },
+    {
+        name: "Chocolate Cake",
+        category: "Dessert",
+        price: 149,
+        rating: "⭐ 4.9",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+    },
+    {
+        name: "Pepperoni Pizza",
+        category: "Pizza",
+        price: 349,
+        rating: "⭐ 4.8",
+        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600"
+    },
+    {
+        name: "Classic Burger",
+        category: "Burger",
+        price: 179,
+        rating: "⭐ 4.6",
+        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600"
+    },
+    {
+        name: "Fresh Orange Juice",
+        category: "Drinks",
+        price: 99,
+        rating: "⭐ 4.7",
+        image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600"
+    },
+    {
+        name: "Ice Cream",
+        category: "Dessert",
+        price: 89,
+        rating: "⭐ 4.8",
+        image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"
+    }
+];
+
+let cart = [];
+let currentCategory = "All";
+
+function displayFoods() {
+
+    const grid = document.getElementById("food-grid");
+    const search = document.getElementById("search").value.toLowerCase();
+
+    grid.innerHTML = "";
+
+    const filtered = foods.filter(food => {
+        return (
+            (currentCategory === "All" || food.category === currentCategory) &&
+            food.name.toLowerCase().includes(search)
+        );
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = "<p>No food items found.</p>";
+        return;
+    }
+
+    filtered.forEach((food) => {
+
+        const index = foods.indexOf(food);
+
+        grid.innerHTML += `
+            <div class="food-card">
+                <img src="${food.image}" alt="${food.name}">
+                <div class="food-info">
+                    <h3>${food.name}</h3>
+                    <p>${food.rating} · Freshly prepared with quality ingredients.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹${food.price}</span>
+
+                        <button class="add-btn" onclick="addToCart(${index})">
+                            + Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function filterFood(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    displayFoods();
+}
+
+function addToCart(index) {
+
+    cart.push(foods[index]);
+
+    updateCart();
+
+}
+
+function updateCart() {
+
+    document.getElementById("cart-count").innerText = cart.length;
+
+    const items = document.getElementById("cart-items");
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        items.innerHTML = '<p class="empty">Your cart is empty.</p>';
+    } else {
+
+        items.innerHTML = "";
+
+        cart.forEach((food, index) => {
+
+            total += food.price;
+
+            items.innerHTML += `
+                <div class="cart-item">
+                    <span>${food.name}<br>₹${food.price}</span>
+                    <button class="add-btn" onclick="removeItem(${index})">
+                        Remove
+                    </button>
+                </div>
+            `;
+
+        });
+    }
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+}
+
+function toggleCart() {
+
+    document.getElementById("cart-panel")
+    .classList.toggle("open");
+
+}
+
+document.getElementById("search")
+.addEventListener("input", displayFoods);
+
+displayFoods();
+
+</script>
+
+</body>
+</html>
+```
